@@ -1,0 +1,49 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA august_train_clean
+
+NOTE: Processing inline DATALINES (72 lines)
+
+NOTE: Read 72 rows from DATALINES.
+NOTE: Wrote august_train_clean (72 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA september_valid_clean
+
+NOTE: Processing inline DATALINES (24 lines)
+
+NOTE: Read 24 rows from DATALINES.
+NOTE: Wrote september_valid_clean (24 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC ARIMA data=august_train_clean
+
+NOTE: Using Python statsmodels version 0.14.6
+NOTE: Output dataset tempforecast created with 96 observations.
+NOTE: ODS plot written: arima_acf.spec.json
+NOTE: ODS plot written: arima_forecast.spec.json
+NOTE: ODS plot written: arima_diagnostics.spec.json
+NOTE: PROC ARIMA completed. 1 model(s) estimated.
+NOTE: DATA forecast
+
+
+NOTE: Read 96 rows from tempforecast.
+NOTE: Wrote forecast (24 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA temp_MAPE
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: Read 24 rows from forecast.
+NOTE: Read 24 rows from september_valid_clean.
+NOTE: Wrote temp_MAPE (24 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

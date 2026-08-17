@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-08-17T15:20:25Z",
+  "_captured_run_id": "r_35a6e59b09d04c0dbe8495150d5aea48",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC ARIMA data=august_train_clean",
+    "NOTE: Using Python statsmodels version",
+    "NOTE: PROC ARIMA completed. 1 model(s) estimated.",
+    "NOTE: PROC MEANS statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

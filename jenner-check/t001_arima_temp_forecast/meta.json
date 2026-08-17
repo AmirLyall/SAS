@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_arima_temp_forecast",
+  "source_file": "time series.sas",
+  "source_blob_sha": "d494d3a165f90ea6d6d0df0e6f4a0b6dcfe49585",
+  "source_commit": "6c726b0d7d4b5c0e8c8168abfe6e85385e10c36c",
+  "notes": "ARIMA temperature forecast + MAPE/MAE evaluation. Original reads two CSVs (august_train_clean.csv, september_valid_clean.csv, hourly temperature readings) from hardcoded C:\\ paths; inlined here as small synthetic DATALINES (72 train rows / 3 days, 24 valid rows / 1 day) matching the original column layout (Date, Time, Temperature, Obs). The exploratory minic/scan/esacf model-selection block (P=(0:24) Q=(0:24), sized for the original's 744-row dataset) and the separate 'deterministic difference' ARIMA variant (crosscorr=obs) were dropped: neither feeds the final forecast, and together with the kept seasonal-difference ARIMA block they exceeded the hosted engine's 30s anonymous-tier time budget. The kept ARIMA block (seasonal-difference IDENTIFY/ESTIMATE/FORECAST) is the one whose output actually flows into the original script's forecast/MAPE/MAE steps, which are otherwise unchanged. PROC ARIMA plot= options were dropped for the same time-budget reason. Runs in ~10s, fully reproducible across repeat POSTs."
+}
